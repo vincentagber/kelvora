@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { toast } from "sonner";
 import { Pencil, Trash2, Search, Building2, AlertTriangle, Plus, X, Check } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe, can } from "@/lib/useMe";
 import { cn } from "@/lib/utils";
 import { PageHeader, EmptyState } from "@/components/kelvonix/bits";

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { money, dateTime } from "@/lib/format";
 import { PageHeader, StatusPill, EmptyState } from "@/components/kelvonix/bits";
 import { Button } from "@/components/ui/button";

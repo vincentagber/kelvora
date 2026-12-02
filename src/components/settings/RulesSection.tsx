@@ -15,7 +15,7 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe, type AppRole } from "@/lib/useMe";
 import { money, ROLE_LABELS } from "@/lib/format";
 import { Button } from "@/components/ui/button";

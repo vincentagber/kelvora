@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { sweepRfqDeadlinesFn } from "@/lib/procurement.functions";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";

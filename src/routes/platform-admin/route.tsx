@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, redirect, Link, useNavigate } from "@tanstack/
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ShieldAlert, Building2, ArrowLeft, LogOut } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { amIPlatformAdmin } from "@/lib/platform.functions";
 import { Button } from "@/components/ui/button";
 

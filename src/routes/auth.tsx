@@ -23,7 +23,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { logSecurityEventFn } from "@/lib/security.functions";
 import { registerWorkspaceFn, requestPasswordResetFn } from "@/lib/procurement.functions";
 import { Button } from "@/components/ui/button";

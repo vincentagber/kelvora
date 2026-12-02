@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { supabaseAdmin } from "@/lib/supabase-compat";
 import { money } from "@/lib/format";
 import { computeAuditHash, verifyAuditChain, GENESIS_HASH } from "@/lib/audit";
 import { assertSingleCurrencyPo } from "@/lib/money";
@@ -580,7 +580,7 @@ export async function attachmentUploadUrl(
 
   const { data, error } = await supabaseAdmin.storage
     .from("requisition-attachments")
-    .createSignedUploadUrl(path);
+    .createSignedUrl(path);
 
   if (error || !data) {
     // If bucket signed upload URL creation fails, try upload fallback or throw descriptive message
@@ -2741,7 +2741,7 @@ export async function duplicateRequisition(userId: string, requisitionId: string
         unit: item.unit,
         estimated_unit_price: item.estimated_unit_price,
         sort_order: item.sort_order,
-        attachments: item.attachments as import("@/integrations/supabase/types").Json,
+        attachments: item.attachments as import("@/lib/supabase-types").Json,
       })),
     );
   }

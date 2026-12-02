@@ -24,7 +24,7 @@ import {
   Layers,
 } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import {
   awardQuoteFn,
   quoteAttachmentUrlFn,

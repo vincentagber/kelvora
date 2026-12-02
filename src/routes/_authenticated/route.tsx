@@ -22,7 +22,7 @@ import {
   Pencil,
 } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe, can, type AppRole } from "@/lib/useMe";
 import { bootstrapOrg, myPendingInvite, acceptInviteFn } from "@/lib/procurement.functions";
 import { myOrgAccessFn, amIPlatformAdmin } from "@/lib/platform.functions";

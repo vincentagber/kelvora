@@ -11,8 +11,6 @@ export function getPool(): mysql.Pool {
       password: process.env["DB_PASSWORD"] || "",
       database: process.env["DB_NAME"] || "kelvonix",
       connectionLimit: Number(process.env["DB_CONNECTION_LIMIT"] || 10),
-      acquireTimeout: 60000,
-      timeout: 60000,
     });
   }
   return pool;

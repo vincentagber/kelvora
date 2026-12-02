@@ -21,7 +21,7 @@ import {
   reportSubscriptionTransferFn,
 } from "@/lib/procurement.functions";
 import { PciProtectionEmblemIcon } from "@/components/kelvonix/ProductDesignerIcons";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe } from "@/lib/useMe";
 import { money, shortDate, dateTime } from "@/lib/format";
 import { Button } from "@/components/ui/button";

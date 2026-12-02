@@ -18,7 +18,7 @@ import {
   FileText,
 } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { toast } from "sonner";
 import { useMe, can } from "@/lib/useMe";
 import { money, shortDate, dateTime, STATUS_LABELS, ROLE_LABELS } from "@/lib/format";

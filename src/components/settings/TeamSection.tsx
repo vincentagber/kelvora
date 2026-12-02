@@ -19,7 +19,7 @@ import {
   Loader2,
   CheckCircle2,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import type { AppRole } from "@/lib/useMe";
 import { UserAvatar } from "@/components/kelvonix/UserAvatar";
 import {

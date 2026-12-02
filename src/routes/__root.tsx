@@ -13,7 +13,7 @@ import appCss from "../styles.css?url";
 import { reportApplicationError } from "../lib/error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { NotificationModalProvider } from "@/components/ui/notification-modal";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 
 function NotFoundComponent() {
   return (

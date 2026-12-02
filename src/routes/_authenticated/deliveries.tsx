@@ -21,7 +21,7 @@ import {
   Check,
 } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { createDeliveryReceiptFn } from "@/lib/procurement.functions";
 import { money, dateTime, shortDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";

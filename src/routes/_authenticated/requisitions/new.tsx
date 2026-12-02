@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Plus, Trash2, Camera, Paperclip, X, AlertTriangle, CheckCircle2, ChevronDown } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe } from "@/lib/useMe";
 import { AttachmentThumbs } from "@/components/kelvonix/AttachmentThumbs";
 import {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Lock, ShieldCheck, ShieldAlert, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { money, dateTime } from "@/lib/format";
 import { EmptyState } from "@/components/kelvonix/bits";
 import { Button } from "@/components/ui/button";

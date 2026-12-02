@@ -1,5 +1,5 @@
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import type { Database } from "@/integrations/supabase/types";
+import { supabaseAdmin } from "@/lib/supabase-compat";
+import type { Database } from "@/lib/supabase-types";
 
 export type SubscriptionPlan = Database["public"]["Enums"]["subscription_plan"];
 export type BillingStatus = "trial" | "active" | "overdue" | "suspended";

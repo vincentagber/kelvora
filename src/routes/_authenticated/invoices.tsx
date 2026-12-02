@@ -21,7 +21,7 @@ import {
   FileSpreadsheet,
 } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe } from "@/lib/useMe";
 import {
   createInvoiceFn,

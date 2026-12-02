@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { Camera, Trash2, User, Building2, Mail, Shield, Loader2, X, Check } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe, useUpdateProfile } from "@/lib/useMe";
 import { UserAvatar } from "./UserAvatar";
 import { Button } from "@/components/ui/button";

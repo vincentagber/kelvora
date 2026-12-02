@@ -17,7 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 import { useMe, can } from "@/lib/useMe";
 import { createProjectFn, projectBudgetStatusFn } from "@/lib/procurement.functions";
 import { money, shortDate } from "@/lib/format";

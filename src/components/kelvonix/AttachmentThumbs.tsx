@@ -9,7 +9,7 @@ import {
   ExternalLink,
   Download,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase-compat";
 
 export type AttachmentItem = {
   path: string;
