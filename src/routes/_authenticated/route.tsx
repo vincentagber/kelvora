@@ -27,9 +27,9 @@ import { useMe, can, type AppRole } from "@/lib/useMe";
 import { bootstrapOrg, myPendingInvite, acceptInviteFn } from "@/lib/procurement.functions";
 import { myOrgAccessFn, amIPlatformAdmin } from "@/lib/platform.functions";
 import { ROLE_LABELS } from "@/lib/format";
-import { NotificationBell } from "@/components/kelvora/notifications";
-import { UserAvatar } from "@/components/kelvora/UserAvatar";
-import { ProfileEditDialog } from "@/components/kelvora/ProfileEditDialog";
+import { NotificationBell } from "@/components/kelvonix/notifications";
+import { UserAvatar } from "@/components/kelvonix/UserAvatar";
+import { ProfileEditDialog } from "@/components/kelvonix/ProfileEditDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -208,7 +208,7 @@ function AppLayout() {
           <h1 className="page-title mt-3 text-3xl">Account suspended</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Access to {access.data.orgName ?? "this workspace"} is paused. All of your data is
-            safely retained and returns the moment the account is reactivated — contact Kelvora to
+            safely retained and returns the moment the account is reactivated — contact Kelvonix to
             sort it out.
           </p>
           <Button onClick={signOut} variant="outline" className="mt-5">
@@ -227,8 +227,8 @@ function AppLayout() {
       <header className="flex items-center justify-between border-b border-[#162070] bg-[#0B1457] px-4 py-3 md:hidden">
         <div className="flex items-center">
           <img
-            src="/logo-kelvora-white.png"
-            alt="Kelvora"
+            src="/logo-kelvonix-white.png"
+            alt="Kelvonix"
             className="h-7 w-auto object-contain"
           />
         </div>
@@ -260,12 +260,12 @@ function AppLayout() {
               <div className="flex flex-col items-center gap-2.5">
                 <Link
                   to="/dashboard"
-                  title="Kelvora Dashboard"
+                  title="Kelvonix Dashboard"
                   className="flex items-center justify-center rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#0001FF]"
                 >
                   <img
                     src="/apple-touch-icon.png"
-                    alt="Kelvora"
+                    alt="Kelvonix"
                     className="h-8 w-8 rounded-lg object-contain shadow-xs ring-1 ring-white/10 hover:ring-white/30 transition-all"
                   />
                 </Link>
@@ -289,8 +289,8 @@ function AppLayout() {
                   className="flex items-center rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#0001FF]"
                 >
                   <img
-                    src="/logo-kelvora-white.png"
-                    alt="Kelvora"
+                    src="/logo-kelvonix-white.png"
+                    alt="Kelvonix"
                     className="h-8 w-auto object-contain transition-opacity hover:opacity-95"
                   />
                 </Link>

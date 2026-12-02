@@ -26,23 +26,23 @@ if (process.platform === "linux") {
 
   try {
     require(bindingPkg);
-    console.log(`[Kelvora Build] Native ${bindingPkg} is already present.`);
+    console.log(`[Kelvonix Build] Native ${bindingPkg} is already present.`);
   } catch {
     console.log(
-      `[Kelvora Build] Linux ${process.arch} (${musl ? "musl" : "glibc"}) detected. Installing ${bindingPkg}@1.2.9...`,
+      `[Kelvonix Build] Linux ${process.arch} (${musl ? "musl" : "glibc"}) detected. Installing ${bindingPkg}@1.2.9...`,
     );
     try {
       execSync(`npm install ${bindingPkg}@1.2.9 --no-save`, { stdio: "inherit" });
-      console.log(`[Kelvora Build] Successfully installed ${bindingPkg}!`);
+      console.log(`[Kelvonix Build] Successfully installed ${bindingPkg}!`);
     } catch (installErr) {
       console.error(
-        `[Kelvora Build] Warning: Failed to install ${bindingPkg}:`,
+        `[Kelvonix Build] Warning: Failed to install ${bindingPkg}:`,
         installErr.message,
       );
     }
   }
 } else {
   console.log(
-    `[Kelvora Build] Platform is ${process.platform}-${process.arch}. No Linux native binding required.`,
+    `[Kelvonix Build] Platform is ${process.platform}-${process.arch}. No Linux native binding required.`,
   );
 }

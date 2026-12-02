@@ -13,15 +13,15 @@ import { AlertCircle, CheckCircle2, LockKeyhole } from "lucide-react";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Set a new password — Kelvora" },
+      { title: "Set a new password — Kelvonix" },
       {
         name: "description",
-        content: "Choose a new password for your Kelvora account and sign back in securely.",
+        content: "Choose a new password for your Kelvonix account and sign back in securely.",
       },
-      { property: "og:title", content: "Set a new password — Kelvora" },
+      { property: "og:title", content: "Set a new password — Kelvonix" },
       {
         property: "og:description",
-        content: "Complete your Kelvora password reset.",
+        content: "Complete your Kelvonix password reset.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -314,9 +314,9 @@ function Shell({
           <Link
             to="/auth"
             className="inline-block transition-transform duration-200 hover:scale-[1.03]"
-            title="Kelvora"
+            title="Kelvonix"
           >
-            <img src="/logo-kelvora.png" alt="Kelvora" className="h-10 w-auto object-contain" />
+            <img src="/logo-kelvonix.png" alt="Kelvonix" className="h-10 w-auto object-contain" />
           </Link>
         </div>
         <Stepper

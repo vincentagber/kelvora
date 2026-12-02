@@ -20,7 +20,7 @@ import {
   getSubscriptionStatementsFn,
   reportSubscriptionTransferFn,
 } from "@/lib/procurement.functions";
-import { PciProtectionEmblemIcon } from "@/components/kelvora/ProductDesignerIcons";
+import { PciProtectionEmblemIcon } from "@/components/kelvonix/ProductDesignerIcons";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/lib/useMe";
 import { money, shortDate, dateTime } from "@/lib/format";
@@ -673,7 +673,7 @@ export function BillingSection({ isAdmin }: { isAdmin: boolean }) {
                 </span>
               </div>
               <p className="text-[11px] leading-relaxed text-slate-600 font-normal">
-                Kelvora enforces a strict zero raw-card storage policy. All billing
+                Kelvonix enforces a strict zero raw-card storage policy. All billing
                 collections route through licensed Nigerian financial institutions (Providus, Wema,
                 Monnify, Paystack) via dedicated virtual accounts and bank transfers to prevent
                 auto-renew card failures and naira volatility risks.
@@ -720,13 +720,13 @@ export function BillingSection({ isAdmin }: { isAdmin: boolean }) {
               <div>
                 <div className="flex items-center gap-3">
                   <img
-                    src="/logo-kelvora.png"
-                    alt="Kelvora"
+                    src="/logo-kelvonix.png"
+                    alt="Kelvonix"
                     className="h-7 w-auto object-contain"
                   />
                   <span className="text-xs text-slate-400 font-semibold">|</span>
                   <h3 className="text-sm font-bold text-slate-900 tracking-tight">
-                    Kelvora Technologies Nigeria Ltd
+                    Kelvonix Technologies Nigeria Ltd
                   </h3>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1">
@@ -807,7 +807,7 @@ export function BillingSection({ isAdmin }: { isAdmin: boolean }) {
                     <tr>
                       <td className="px-4 py-3">
                         <p className="font-semibold text-slate-900">
-                          Kelvora Enterprise SaaS — {viewingInvoice.plan_tier} Tier
+                          Kelvonix Enterprise SaaS — {viewingInvoice.plan_tier} Tier
                         </p>
                         <p className="text-[11px] text-slate-500 mt-0.5">
                           Multi-Site Requisition Routing, WhatsApp Token Approvals, 3-Way Invoice

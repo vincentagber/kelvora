@@ -28,7 +28,7 @@ import {
   simulateWhatsAppApprovalFn,
 } from "@/lib/procurement.functions";
 import { money, shortDate, dateTime, ROLE_LABELS, STATUS_LABELS } from "@/lib/format";
-import { PageHeader, StatusPill } from "@/components/kelvora/bits";
+import { PageHeader, StatusPill } from "@/components/kelvonix/bits";
 import { Stepper } from "@/components/stepper/Stepper";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,19 +43,19 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { WhatsAppClearanceModal } from "@/components/kelvora/WhatsAppClearanceModal";
-import { AttachmentThumbs } from "@/components/kelvora/AttachmentThumbs";
+import { WhatsAppClearanceModal } from "@/components/kelvonix/WhatsAppClearanceModal";
+import { AttachmentThumbs } from "@/components/kelvonix/AttachmentThumbs";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/requisitions/$id")({
   head: () => ({
     meta: [
-      { title: "Requisition detail — Kelvora" },
+      { title: "Requisition detail — Kelvonix" },
       {
         name: "description",
         content: "Items, approval chain and permanent audit trail for a single material request.",
       },
-      { property: "og:title", content: "Requisition detail — Kelvora" },
+      { property: "og:title", content: "Requisition detail — Kelvonix" },
       { property: "og:description", content: "Full history of one procurement request." },
     ],
   }),

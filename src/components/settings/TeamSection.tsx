@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { AppRole } from "@/lib/useMe";
-import { UserAvatar } from "@/components/kelvora/UserAvatar";
+import { UserAvatar } from "@/components/kelvonix/UserAvatar";
 import {
   updateMemberRoles,
   inviteTeammateFn,
@@ -451,7 +451,7 @@ function ManageSubUsersCard() {
   const copyAllCredentials = () => {
     if (!createdCredentials) return;
     const lines = [
-      `Kelvora Workspace — Direct Sub-User Access`,
+      `Kelvonix Workspace — Direct Sub-User Access`,
       `Login URL: ${window.location.origin}/auth`,
       `Full Name: ${createdCredentials.fullName}`,
       `Corporate Email: ${createdCredentials.email}`,

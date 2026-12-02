@@ -4,20 +4,20 @@ import { useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { money, dateTime } from "@/lib/format";
-import { PageHeader, StatusPill, EmptyState } from "@/components/kelvora/bits";
+import { PageHeader, StatusPill, EmptyState } from "@/components/kelvonix/bits";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence, itemFadeIn, staggerContainer } from "@/components/ui/animated";
 
 export const Route = createFileRoute("/_authenticated/purchase-orders/")({
   head: () => ({
     meta: [
-      { title: "Purchase orders — Kelvora" },
+      { title: "Purchase orders — Kelvonix" },
       {
         name: "description",
         content:
           "Every issued purchase order with its supplier, settlement currency and selection reasoning.",
       },
-      { property: "og:title", content: "Purchase orders — Kelvora" },
+      { property: "og:title", content: "Purchase orders — Kelvonix" },
       { property: "og:description", content: "Issued POs and their audit context." },
     ],
   }),

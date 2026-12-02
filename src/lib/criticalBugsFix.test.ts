@@ -52,7 +52,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
       const mockRequesterProfile = {
         id: "usr-456",
         full_name: "Engr. Tunde Adeleke",
-        email: "tunde@kelvora.com",
+        email: "tunde@kelvonix.com",
         department: "Civil & Marine Works",
       };
 
@@ -197,7 +197,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
       // Valid sub-user
       assert.doesNotThrow(() =>
         validateSubUser({
-          email: "finance.officer@kelvora.com",
+          email: "finance.officer@kelvonix.com",
           fullName: "Chioma Okonjo",
           department: "Finance & Treasury",
           roles: ["finance", "approver"],
@@ -208,7 +208,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
       assert.throws(
         () =>
           validateSubUser({
-            email: "user@kelvora.com",
+            email: "user@kelvonix.com",
             fullName: "Test User",
             roles: [],
           }),
@@ -261,7 +261,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
   describe("4. Transactional Email Dispatcher Engine", () => {
     it("dispatches approval notifications through the configured driver with 1-click links", async () => {
       const res = await dispatchApprovalNotification({
-        recipientEmail: "director@kelvora.com",
+        recipientEmail: "director@kelvonix.com",
         recipientName: "Director Ahmed",
         approverRole: "executive",
         requisitionTitle: "Substation Transformers 33kV",
@@ -269,27 +269,27 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
         totalAmountNgn: 45000000,
         requesterName: "Engr. Ade",
         actionToken: "abc123token456",
-        baseUrl: "https://kelvora.onrender.com",
+        baseUrl: "https://kelvonix.onrender.com",
       });
 
       assert.equal(res.success, true);
-      assert.equal(res.recipient, "director@kelvora.com");
+      assert.equal(res.recipient, "director@kelvonix.com");
       assert.ok(["EMAIL", "CONSOLE"].includes(res.channel));
     });
 
     it("dispatches team workspace invitation notifications with temporary credentials", async () => {
       const res = await dispatchTeamInvitationNotification({
-        recipientEmail: "new.engineer@kelvora.com",
+        recipientEmail: "new.engineer@kelvonix.com",
         recipientName: "Emeka Chidi",
         orgName: "Dangote Energy Division",
         inviterName: "Admin Tunde",
         roles: ["requester", "approver"],
-        inviteUrl: "https://kelvora.onrender.com/auth",
+        inviteUrl: "https://kelvonix.onrender.com/auth",
         temporaryPassword: "TempPassword123!",
       });
 
       assert.equal(res.success, true);
-      assert.equal(res.recipient, "new.engineer@kelvora.com");
+      assert.equal(res.recipient, "new.engineer@kelvonix.com");
       assert.ok(["EMAIL", "CONSOLE"].includes(res.channel));
     });
 
@@ -301,7 +301,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
         totalAmount: 18500000,
         currency: "NGN",
         actionToken: "po_award_token_789",
-        baseUrl: "https://kelvora.onrender.com",
+        baseUrl: "https://kelvonix.onrender.com",
       });
 
       assert.equal(res.success, true);
@@ -314,7 +314,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
         recipientEmail: "owner@lagosenergy.com",
         recipientName: "Babatunde Adeleke",
         orgName: "Lagos Energy Infrastructure Ltd",
-        baseUrl: "https://kelvora.onrender.com",
+        baseUrl: "https://kelvonix.onrender.com",
       });
 
       assert.equal(res.success, true);
@@ -324,14 +324,14 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
 
     it("safely handles general transactional emails with driver fallback", async () => {
       const res = await sendTransactionalEmail({
-        to: "compliance@kelvora.com",
+        to: "compliance@kelvonix.com",
         subject: "Audit Report Generated",
         html: "<h1>Audit Report Ready</h1><p>Compliance record logged.</p>",
         text: "Audit Report Ready. Compliance record logged.",
       });
 
       assert.equal(res.success, true);
-      assert.equal(res.recipient, "compliance@kelvora.com");
+      assert.equal(res.recipient, "compliance@kelvonix.com");
     });
 
     it("does not report console fallback as delivered in production", async () => {
@@ -342,7 +342,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
 
       try {
         const res = await sendTransactionalEmail({
-          to: "compliance@kelvora.com",
+          to: "compliance@kelvonix.com",
           subject: "Audit Report Generated",
           html: "<h1>Audit Report Ready</h1>",
           text: "Audit Report Ready.",

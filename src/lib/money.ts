@@ -1,5 +1,5 @@
 /**
- * Central Financial & Currency Abstraction for Kelvora
+ * Central Financial & Currency Abstraction for Kelvonix
  *
  * Requirements:
  * - Zero JavaScript floating-point errors on currency/tax calculations.

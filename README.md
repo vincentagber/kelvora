@@ -1,4 +1,4 @@
-# Kelvora
+# Kelvonix
 
 An enterprise-grade procurement management and approval orchestration platform built for high-throughput procurement operations.
 

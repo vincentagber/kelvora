@@ -87,7 +87,7 @@ function validateStepperProps(
 }
 
 /**
- * Production-ready Chevron Stepper component matching the Kelvora visual language.
+ * Production-ready Chevron Stepper component matching the Kelvonix visual language.
  *
  * Each step is rendered in one of three states:
  * - **completed**: Dark badge with emerald checkmark, subtle blue/slate background, clickable to navigate back.

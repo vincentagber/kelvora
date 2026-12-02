@@ -40,13 +40,13 @@ import {
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign In — Kelvora" },
+      { title: "Sign In — Kelvonix" },
       {
         name: "description",
         content:
           "Enterprise procurement operating system for construction, energy, and commercial leaders. Requisitions, threshold approvals, and 3-way matching.",
       },
-      { property: "og:title", content: "Sign In — Kelvora" },
+      { property: "og:title", content: "Sign In — Kelvonix" },
       {
         property: "og:description",
         content: "Access your organization's verified procurement workspace.",
@@ -57,16 +57,16 @@ export const Route = createFileRoute("/auth")({
 });
 
 const DEMO_PRESETS = [
-  { label: "Admin", email: "admin@kelvora.com", desc: "Full organization & system control" },
-  { label: "Site Lead", email: "requester@kelvora.com", desc: "Field material requisitions" },
+  { label: "Admin", email: "admin@kelvonix.com", desc: "Full organization & system control" },
+  { label: "Site Lead", email: "requester@kelvonix.com", desc: "Field material requisitions" },
   {
     label: "Approver",
-    email: "approver@kelvora.com",
+    email: "approver@kelvonix.com",
     desc: "Project Director threshold sign-off",
   },
-  { label: "Procurement", email: "procurement@kelvora.com", desc: "RFQ issuing & PO creation" },
-  { label: "Finance", email: "finance@kelvora.com", desc: "Budget control & 3-way match" },
-  { label: "Executive", email: "executive@kelvora.com", desc: "Board-level approvals & audit" },
+  { label: "Procurement", email: "procurement@kelvonix.com", desc: "RFQ issuing & PO creation" },
+  { label: "Finance", email: "finance@kelvonix.com", desc: "Budget control & 3-way match" },
+  { label: "Executive", email: "executive@kelvonix.com", desc: "Board-level approvals & audit" },
 ];
 
 function AuthPage() {
@@ -142,7 +142,7 @@ function AuthPage() {
           return;
         }
 
-        toast.success(`Welcome to Kelvora! Workspace "${orgName || "Enterprise Workspace"}" is ready.`);
+        toast.success(`Welcome to Kelvonix! Workspace "${orgName || "Enterprise Workspace"}" is ready.`);
         queryClient.clear();
         navigate({ to: "/dashboard", replace: true });
         return;
@@ -186,7 +186,7 @@ function AuthPage() {
 
   function applyPreset(presetEmail: string) {
     setEmail(presetEmail);
-    setPassword("Kelvora@2026!");
+    setPassword("Kelvonix@2026!");
     setMode("signin");
     setShowDemoMenu(false);
     toast.success(`Loaded credentials for ${presetEmail}`);
@@ -268,8 +268,8 @@ function AuthPage() {
         <div className="relative z-10 flex items-center">
           <Link to="/" className="inline-flex items-center">
             <img
-              src="/logo-kelvora-white.png"
-              alt="Kelvora Logo"
+              src="/logo-kelvonix-white.png"
+              alt="Kelvonix Logo"
               className="h-8 w-auto object-contain"
             />
           </Link>
@@ -290,7 +290,7 @@ function AuthPage() {
           <div className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/15 bg-white p-3 shadow-2xl shadow-black/30 transition-transform duration-300 hover:scale-[1.01]">
             <img
               src="/auth-illustration.jpg"
-              alt="Kelvora"
+              alt="Kelvonix"
               className="h-auto w-full rounded-xl object-contain"
             />
           </div>
@@ -304,8 +304,8 @@ function AuthPage() {
           <div className="mb-8 flex items-center lg:hidden">
             <Link to="/">
               <img
-                src="/logo-kelvora.png"
-                alt="Kelvora Logo"
+                src="/logo-kelvonix.png"
+                alt="Kelvonix Logo"
                 className="h-8 w-auto object-contain"
               />
             </Link>
@@ -315,7 +315,7 @@ function AuthPage() {
           <div className="space-y-1.5">
             <h1 className="text-2xl font-bold tracking-tight text-[#0B1457] sm:text-3xl">
               {mode === "signin"
-                ? "Sign in to Kelvora"
+                ? "Sign in to Kelvonix"
                 : mode === "signup"
                   ? "Create your workspace"
                   : "Reset your password"}

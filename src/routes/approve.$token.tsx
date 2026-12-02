@@ -22,12 +22,12 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/approve/$token")({
   head: () => ({
     meta: [
-      { title: "One-Click Requisition Approval — Kelvora" },
+      { title: "One-Click Requisition Approval — Kelvonix" },
       {
         name: "description",
         content: "Secure, real-time 1-click requisition approval via Email and WhatsApp.",
       },
-      { property: "og:title", content: "One-Click Requisition Approval — Kelvora" },
+      { property: "og:title", content: "One-Click Requisition Approval — Kelvonix" },
       {
         property: "og:description",
         content: "Instant procurement clearance without login hurdles.",
@@ -129,8 +129,8 @@ function TokenApprovalPage() {
         <header className="flex items-center justify-between pb-4 border-b border-slate-200/80">
           <div className="flex items-center gap-3">
             <img
-              src="/logo-kelvora.png"
-              alt="Kelvora"
+              src="/logo-kelvonix.png"
+              alt="Kelvonix"
               className="h-8 w-auto object-contain"
             />
             <div className="hidden sm:block border-l border-slate-200 pl-3">

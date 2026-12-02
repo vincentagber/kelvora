@@ -46,7 +46,7 @@ function PlatformShell() {
           <ShieldAlert className="mx-auto h-8 w-8 text-signal" aria-hidden />
           <h1 className="page-title mt-3 text-3xl">Restricted area</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Platform administration is limited to Kelvora staff accounts.
+            Platform administration is limited to Kelvonix staff accounts.
           </p>
           <div className="mt-5">
             <Button asChild variant="outline">
@@ -67,8 +67,8 @@ function PlatformShell() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
           <div className="flex items-center gap-3">
             <img
-              src="/logo-kelvora-white.png"
-              alt="Kelvora"
+              src="/logo-kelvonix-white.png"
+              alt="Kelvonix"
               className="h-7 w-auto object-contain"
             />
             <div className="border-l border-white/20 pl-3">

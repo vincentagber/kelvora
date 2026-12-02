@@ -1,6 +1,6 @@
 # Chevron Stepper Component (`Stepper`)
 
-A reusable, accessible, and responsive multi-step navigation header styled with interlocking chevrons, matching the Kelvora visual design language.
+A reusable, accessible, and responsive multi-step navigation header styled with interlocking chevrons, matching the Kelvonix visual design language.
 
 ## Visual Design
 

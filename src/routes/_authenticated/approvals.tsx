@@ -25,11 +25,11 @@ import {
   simulateWhatsAppApprovalFn,
 } from "@/lib/procurement.functions";
 import { money, shortDate, ROLE_LABELS } from "@/lib/format";
-import { PageHeader, EmptyState, StatusPill } from "@/components/kelvora/bits";
+import { PageHeader, EmptyState, StatusPill } from "@/components/kelvonix/bits";
 import { Stepper } from "@/components/stepper/Stepper";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { AttachmentThumbs } from "@/components/kelvora/AttachmentThumbs";
+import { AttachmentThumbs } from "@/components/kelvonix/AttachmentThumbs";
 import {
   Dialog,
   DialogContent,
@@ -38,7 +38,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { WhatsAppClearanceModal } from "@/components/kelvora/WhatsAppClearanceModal";
+import { WhatsAppClearanceModal } from "@/components/kelvonix/WhatsAppClearanceModal";
 import {
   motion,
   AnimatePresence,
@@ -50,13 +50,13 @@ import {
 export const Route = createFileRoute("/_authenticated/approvals")({
   head: () => ({
     meta: [
-      { title: "Approvals — Kelvora" },
+      { title: "Approvals — Kelvonix" },
       {
         name: "description",
         content:
           "Approve or reject the requests routed to your role, with a permanent decision log.",
       },
-      { property: "og:title", content: "Approvals — Kelvora" },
+      { property: "og:title", content: "Approvals — Kelvonix" },
       { property: "og:description", content: "Requests waiting on your decision." },
     ],
   }),

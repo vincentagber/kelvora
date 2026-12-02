@@ -40,13 +40,13 @@ type SettingsTab = (typeof SETTINGS_TABS)[number]["id"];
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "Organization Settings — Kelvora" },
+      { title: "Organization Settings — Kelvonix" },
       {
         name: "description",
         content:
           "Edit approval thresholds, manage teammate roles and read the permanent approval audit log.",
       },
-      { property: "og:title", content: "Settings — Kelvora" },
+      { property: "og:title", content: "Settings — Kelvonix" },
       { property: "og:description", content: "Configure approval routing for your organization." },
     ],
   }),

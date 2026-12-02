@@ -6,7 +6,7 @@ import { Plus, Trash2, Camera, Paperclip, X, AlertTriangle, CheckCircle2, Chevro
 
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/lib/useMe";
-import { AttachmentThumbs } from "@/components/kelvora/AttachmentThumbs";
+import { AttachmentThumbs } from "@/components/kelvonix/AttachmentThumbs";
 import {
   previewApprovalChain,
   submitRequisitionFn,
@@ -14,7 +14,7 @@ import {
   attachmentUploadUrlFn,
 } from "@/lib/procurement.functions";
 import { money, ROLE_LABELS } from "@/lib/format";
-import { PageHeader } from "@/components/kelvora/bits";
+import { PageHeader } from "@/components/kelvonix/bits";
 import { Stepper } from "@/components/stepper/Stepper";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -33,13 +33,13 @@ import {
 export const Route = createFileRoute("/_authenticated/requisitions/new")({
   head: () => ({
     meta: [
-      { title: "New requisition — Kelvora" },
+      { title: "New requisition — Kelvonix" },
       {
         name: "description",
         content:
           "Raise a material request from site in under a minute and see who must approve it.",
       },
-      { property: "og:title", content: "New requisition — Kelvora" },
+      { property: "og:title", content: "New requisition — Kelvonix" },
       { property: "og:description", content: "Fast, mobile-first material requests." },
     ],
   }),

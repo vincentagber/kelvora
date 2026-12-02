@@ -505,7 +505,7 @@ export async function generateStepApprovalLinks(stepId: string, originUrl?: stri
   const amountFormatted = `₦${Number(req.total_amount).toLocaleString("en-NG")}`;
 
   const whatsappMessage = [
-    `*KELVORA — REQUISITION APPROVAL REQUIRED*`,
+    `*KELVONIX — REQUISITION APPROVAL REQUIRED*`,
     ``,
     `*Requisition:* ${req.reference}`,
     `*Title:* ${req.title}`,
@@ -805,7 +805,7 @@ export async function registerWorkspace(input: {
     const baseUrl = (
       input.baseUrl ||
       process.env["APP_BASE_URL"] ||
-      "https://kelvora.onrender.com"
+      "https://kelvonix.onrender.com"
     ).replace(/\/$/, "");
     await Promise.race([
       dispatchWelcomeNotification({
@@ -836,7 +836,7 @@ export async function requestPasswordReset(input: {
   const email = input.email.trim().toLowerCase();
   const redirectTo =
     input.redirectTo ||
-    `${process.env["APP_BASE_URL"] || "https://kelvora.onrender.com"}/reset-password`;
+    `${process.env["APP_BASE_URL"] || "https://kelvonix.onrender.com"}/reset-password`;
 
   try {
     const { data, error } = await supabaseAdmin.auth.admin.generateLink({
@@ -857,15 +857,15 @@ export async function requestPasswordReset(input: {
       const { sendTransactionalEmail } = await import("./notifications");
       await sendTransactionalEmail({
         to: email,
-        subject: "Reset your Kelvora password",
+        subject: "Reset your Kelvonix password",
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 20px; color: #0B1457;">
             <div style="margin-bottom: 24px;">
-              <span style="font-size: 24px; font-weight: 800; color: #0001FF; letter-spacing: -0.5px;">KELVORA</span>
+              <span style="font-size: 24px; font-weight: 800; color: #0001FF; letter-spacing: -0.5px;">KELVONIX</span>
             </div>
             <h1 style="font-size: 22px; font-weight: 700; margin-bottom: 16px; color: #0B1457;">Password Recovery</h1>
             <p style="font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 24px;">
-              We received a request to reset your Kelvora password. Click the button below to choose a new password. This link is valid for 60 minutes.
+              We received a request to reset your Kelvonix password. Click the button below to choose a new password. This link is valid for 60 minutes.
             </p>
             <div style="margin-bottom: 32px;">
               <a href="${actionLink}" style="background-color: #0001FF; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; display: inline-block;">
@@ -2138,7 +2138,7 @@ export async function inviteTeammate(
 
     notificationResult = await dispatchTeamInvitationNotification({
       recipientEmail: email,
-      orgName: orgData?.name || "Kelvora Workspace",
+      orgName: orgData?.name || "Kelvonix Workspace",
       inviterName: actor.fullName,
       roles,
       inviteUrl,
@@ -2312,7 +2312,7 @@ export async function createSubUser(
         dispatchTeamInvitationNotification({
           recipientEmail: email,
           recipientName: fullName,
-          orgName: orgData?.name || "Kelvora Workspace",
+          orgName: orgData?.name || "Kelvonix Workspace",
           inviterName: actor.fullName,
           roles,
           inviteUrl: `${baseUrl}/auth`,
@@ -3443,7 +3443,7 @@ export async function generateSubscriptionBillServer(
     .eq("id", actor.orgId)
     .single();
 
-  const orgName = org?.name || "Kelvora Customer";
+  const orgName = org?.name || "Kelvonix Customer";
 
   const bill = generateSubscriptionBill({
     orgId: actor.orgId,
@@ -3477,7 +3477,7 @@ export async function generateSubscriptionBillServer(
         bill.virtualAccountDetails?.accountNumber ||
         `99${Math.floor(10000000 + Math.random() * 90000000)}`,
       virtual_account_name:
-        bill.virtualAccountDetails?.accountName || `Kelvora - ${orgName.slice(0, 20)}`,
+        bill.virtualAccountDetails?.accountName || `Kelvonix - ${orgName.slice(0, 20)}`,
       status: "PENDING",
       period_start: periodStart,
       period_end: periodEnd,
@@ -3702,7 +3702,7 @@ export async function exportAccountingLedger(userId: string, currency: "NGN" | "
     };
   });
 
-  const exportResult = generateAccountingCsv(org?.name ?? "Kelvora", records, currency);
+  const exportResult = generateAccountingCsv(org?.name ?? "Kelvonix", records, currency);
 
   await logAudit({
     orgId: actor.orgId,

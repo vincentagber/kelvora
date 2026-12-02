@@ -180,7 +180,7 @@ export function WhatsAppClearanceModal({
                     <div className="border-b border-slate-100 pb-2.5">
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded">
-                          Kelvora Clearance
+                          Kelvonix Clearance
                         </span>
                         <span className="text-xs font-semibold text-slate-900">
                           Requisition Approval Required

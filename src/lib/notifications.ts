@@ -77,7 +77,7 @@ export async function dispatchTermiiMessage(input: {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           to: cleanPhone,
-          from: "Kelvora",
+          from: "Kelvonix",
           sms: input.message,
           type: "plain",
           channel: input.channel || "whatsapp",
@@ -142,7 +142,7 @@ export async function sendTransactionalEmail(
   payload: GenericEmailPayload,
 ): Promise<NotificationDispatchResult> {
   const emailDriver = (process.env["EMAIL_DRIVER"] || "smtp").toLowerCase();
-  const fromEmail = process.env["EMAIL_FROM"] || "Kelvora <kelvora@useprocurely.com>";
+  const fromEmail = process.env["EMAIL_FROM"] || "Kelvonix <kelvonix@kelvonix.com>";
   const supabaseUrl =
     process.env["SUPABASE_URL"] ||
     process.env["VITE_SUPABASE_URL"] ||
@@ -154,7 +154,7 @@ export async function sendTransactionalEmail(
   // 1. Direct SMTP Delivery
   const trySmtp = async (): Promise<NotificationDispatchResult | null> => {
     const smtpHost = process.env["SMTP_HOST"] || "162.254.39.203";
-    const smtpUser = process.env["SMTP_USER"] || "kelvora@useprocurely.com";
+    const smtpUser = process.env["SMTP_USER"] || "kelvonix@kelvonix.com";
     const smtpPass = process.env["SMTP_PASS"] || "B[vw~J}7K=qHz?mX";
     const smtpPort = Number(process.env["SMTP_PORT"] || 465);
     const smtpSecure = process.env["SMTP_SECURE"] === "false" ? false : smtpPort === 465;
@@ -213,18 +213,18 @@ export async function sendTransactionalEmail(
     }
 
     try {
-      let senderName = "Kelvora";
-      let senderEmail = "kelvora@useprocurely.com";
+      let senderName = "Kelvonix";
+      let senderEmail = "kelvonix@kelvonix.com";
       const fromMatch = fromEmail.match(/^(.*?)\s*<(.+?)>$/);
       if (fromMatch) {
-        senderName = fromMatch[1]?.trim() || "Kelvora";
-        const candidate = fromMatch[2]?.trim() || "kelvora@useprocurely.com";
+        senderName = fromMatch[1]?.trim() || "Kelvonix";
+        const candidate = fromMatch[2]?.trim() || "kelvonix@kelvonix.com";
         senderEmail = candidate.toLowerCase().includes("resend.dev")
-          ? "kelvora@useprocurely.com"
+          ? "kelvonix@kelvonix.com"
           : candidate;
       } else if (fromEmail.includes("@")) {
         senderEmail = fromEmail.toLowerCase().includes("resend.dev")
-          ? "kelvora@useprocurely.com"
+          ? "kelvonix@kelvonix.com"
           : fromEmail.trim();
       }
 
@@ -394,7 +394,7 @@ export async function dispatchApprovalNotification(
   // Dispatch WhatsApp alert if phone number is provided
   if (params.recipientPhone) {
     const waText =
-      `Kelvora: Spend Requisition ${params.requisitionNumber} needs your approval as ${params.approverRole}.\n\n` +
+      `Kelvonix: Spend Requisition ${params.requisitionNumber} needs your approval as ${params.approverRole}.\n\n` +
       `Title: ${params.requisitionTitle}\n` +
       `Amount: ₦${params.totalAmountNgn.toLocaleString("en-NG", { minimumFractionDigits: 2 })}\n` +
       `Requested by: ${params.requesterName}\n\n` +
@@ -412,7 +412,7 @@ export async function dispatchApprovalNotification(
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E2E8F0; border-radius: 12px; background-color: #ffffff;">
       <div style="border-bottom: 2px solid #0B1457; padding-bottom: 12px; margin-bottom: 20px;">
-        <h2 style="color: #0B1457; margin: 0 0 4px 0; font-size: 20px;">Kelvora — Approval Clearance Required</h2>
+        <h2 style="color: #0B1457; margin: 0 0 4px 0; font-size: 20px;">Kelvonix — Approval Clearance Required</h2>
         <span style="color: #64748B; font-size: 12px;">Auditable Procurement Workflow</span>
       </div>
       <p style="color: #334155; font-size: 14px; line-height: 1.5;">Hello ${params.recipientName}, a new spend requisition requires your approval clearance as <strong>${params.approverRole}</strong>.</p>
@@ -455,7 +455,7 @@ export async function dispatchPoAwardNotification(
   // Optional WhatsApp alert to supplier contact
   if (params.recipientPhone) {
     const waText =
-      `Kelvora: Purchase Order Awarded!\n\n` +
+      `Kelvonix: Purchase Order Awarded!\n\n` +
       `Order: ${params.poNumber}\n` +
       `Total: ${params.currency} ${params.totalAmount.toLocaleString()}\n\n` +
       `Please review order specifications and submit delivery confirmation here:\n${ackUrl}`;
@@ -506,13 +506,13 @@ export async function dispatchTeamInvitationNotification(
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E2E8F0; border-radius: 12px; background-color: #ffffff;">
       <div style="border-bottom: 2px solid #0B1457; padding-bottom: 12px; margin-bottom: 20px;">
-        <h2 style="color: #0B1457; margin: 0 0 4px 0; font-size: 20px;">Kelvora — Team Workspace Invitation</h2>
+        <h2 style="color: #0B1457; margin: 0 0 4px 0; font-size: 20px;">Kelvonix — Team Workspace Invitation</h2>
         <span style="color: #64748B; font-size: 12px;">Enterprise Procurement & Spend Management</span>
       </div>
       <p style="color: #334155; font-size: 14px; line-height: 1.5;">
         Hello${params.recipientName ? ` ${params.recipientName}` : ""},
         <br/><br/>
-        <strong>${params.inviterName}</strong> has invited you to join the <strong>${params.orgName}</strong> workspace on Kelvora.
+        <strong>${params.inviterName}</strong> has invited you to join the <strong>${params.orgName}</strong> workspace on Kelvonix.
       </p>
 
       <div style="background-color: #F8FAFC; padding: 16px; border-radius: 8px; margin: 20px 0; border: 1px solid #E2E8F0;">
@@ -540,9 +540,9 @@ export async function dispatchTeamInvitationNotification(
 
   return sendTransactionalEmail({
     to: params.recipientEmail,
-    subject: `You've been invited to join ${params.orgName} on Kelvora`,
+    subject: `You've been invited to join ${params.orgName} on Kelvonix`,
     html,
-    text: `You've been invited to join ${params.orgName} on Kelvora as ${params.roles.join(", ")}. Sign in: ${inviteUrl}`,
+    text: `You've been invited to join ${params.orgName} on Kelvonix as ${params.roles.join(", ")}. Sign in: ${inviteUrl}`,
   });
 }
 
@@ -555,18 +555,18 @@ export async function dispatchWelcomeNotification(params: {
   orgName: string;
   baseUrl?: string | undefined;
 }): Promise<NotificationDispatchResult> {
-  const baseUrl = (params.baseUrl || process.env["APP_BASE_URL"] || "https://kelvora.onrender.com").replace(/\/$/, "");
+  const baseUrl = (params.baseUrl || process.env["APP_BASE_URL"] || "https://kelvonix.onrender.com").replace(/\/$/, "");
   const dashboardUrl = `${baseUrl}/dashboard`;
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; border: 1px solid #E2E8F0; border-radius: 12px; background-color: #ffffff; color: #0B1457;">
       <div style="margin-bottom: 24px; border-bottom: 2px solid #0001FF; padding-bottom: 16px;">
-        <span style="font-size: 24px; font-weight: 800; color: #0001FF; letter-spacing: -0.5px;">KELVORA</span>
+        <span style="font-size: 24px; font-weight: 800; color: #0001FF; letter-spacing: -0.5px;">KELVONIX</span>
         <div style="font-size: 12px; color: #64748B; margin-top: 4px;">Enterprise Procurement Operating System</div>
       </div>
 
       <h1 style="font-size: 22px; font-weight: 700; margin-bottom: 16px; color: #0B1457;">
-        Welcome to Kelvora, ${params.recipientName}!
+        Welcome to Kelvonix, ${params.recipientName}!
       </h1>
 
       <p style="font-size: 14px; line-height: 1.6; color: #334155; margin-bottom: 20px;">
@@ -590,15 +590,15 @@ export async function dispatchWelcomeNotification(params: {
       </div>
 
       <p style="font-size: 12px; color: #94A3B8; border-top: 1px solid #E2E8F0; padding-top: 16px; line-height: 1.5;">
-        You received this email because your account was created on Kelvora. If you did not initiate this registration, please contact our security team immediately at support@kelvora.com.
+        You received this email because your account was created on Kelvonix. If you did not initiate this registration, please contact our security team immediately at support@kelvonix.com.
       </p>
     </div>
   `;
 
   return sendTransactionalEmail({
     to: params.recipientEmail,
-    subject: `Welcome to Kelvora — ${params.orgName} Workspace Ready`,
+    subject: `Welcome to Kelvonix — ${params.orgName} Workspace Ready`,
     html,
-    text: `Welcome to Kelvora, ${params.recipientName}! Your procurement workspace "${params.orgName}" is ready. Access your dashboard: ${dashboardUrl}`,
+    text: `Welcome to Kelvonix, ${params.recipientName}! Your procurement workspace "${params.orgName}" is ready. Access your dashboard: ${dashboardUrl}`,
   });
 }
