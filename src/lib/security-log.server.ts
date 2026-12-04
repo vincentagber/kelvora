@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/lib/supabase-compat";
+import { supabaseAdmin } from "@/lib/supabase-admin.server";
 
 export type SecurityEventInput = {
   event: string;

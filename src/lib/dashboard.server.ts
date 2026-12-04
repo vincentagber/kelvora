@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/lib/supabase-compat";
+import { supabaseAdmin } from "@/lib/supabase-admin.server";
 import { loadActor } from "@/lib/procurement.server";
 
 export interface DashboardRequisitionRow {

@@ -555,7 +555,7 @@ export async function dispatchWelcomeNotification(params: {
   orgName: string;
   baseUrl?: string | undefined;
 }): Promise<NotificationDispatchResult> {
-  const baseUrl = (params.baseUrl || process.env["APP_BASE_URL"] || "https://kelvonix.onrender.com").replace(/\/$/, "");
+  const baseUrl = (params.baseUrl || process.env["APP_BASE_URL"] || "https://kelvonix.com").replace(/\/$/, "");
   const dashboardUrl = `${baseUrl}/dashboard`;
 
   const html = `

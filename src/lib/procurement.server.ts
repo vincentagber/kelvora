@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/lib/supabase-compat";
+import { supabaseAdmin } from "@/lib/supabase-admin.server";
 import { money } from "@/lib/format";
 import { computeAuditHash, verifyAuditChain, GENESIS_HASH } from "@/lib/audit";
 import { assertSingleCurrencyPo } from "@/lib/money";
@@ -805,7 +805,7 @@ export async function registerWorkspace(input: {
     const baseUrl = (
       input.baseUrl ||
       process.env["APP_BASE_URL"] ||
-      "https://kelvonix.onrender.com"
+      "https://kelvonix.com"
     ).replace(/\/$/, "");
     await Promise.race([
       dispatchWelcomeNotification({
@@ -836,7 +836,7 @@ export async function requestPasswordReset(input: {
   const email = input.email.trim().toLowerCase();
   const redirectTo =
     input.redirectTo ||
-    `${process.env["APP_BASE_URL"] || "https://kelvonix.onrender.com"}/reset-password`;
+    `${process.env["APP_BASE_URL"] || "https://kelvonix.com"}/reset-password`;
 
   try {
     const { data, error } = await supabaseAdmin.auth.admin.generateLink({

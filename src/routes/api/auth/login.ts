@@ -1,40 +1,68 @@
-import { createFileRoute } from "@tanstack/react-start";
-import { createSession } from "@/lib/auth";
+import { createFileRoute } from "@tanstack/react-router";
+import { buildSessionCookieHeader, createSession } from "@/lib/auth";
+import { query } from "@/lib/db";
+import { verifyPassword } from "@/lib/password.server";
 
 export const Route = createFileRoute("/api/auth/login")({
   server: {
     handlers: {
-      POST: async ({ request }) => {
-        const { email, password } = (await request.json()) as { email: string; password: string };
+      POST: async ({ request }: { request: Request }) => {
+        const body = (await request.json().catch(() => ({}))) as {
+          email?: string;
+          password?: string;
+        };
+        const email = (body.email ?? "").trim().toLowerCase();
+        const password = body.password ?? "";
 
-        // Look up user in MySQL users table
-        const { query } = await import("@/lib/db");
-        const [rows] = await query("SELECT id, email, password_hash, role FROM users WHERE email = ?", [
-          email,
-        ]);
-        const users = rows as any[];
-
-        if (users.length === 0 || users[0].password_hash !== password) {
-          return new Response(
-            JSON.stringify({ error: "Invalid email or password" }),
-            { status: 401, headers: { "Content-Type": "application/json" } },
-          );
+        if (!email || !password) {
+          return Response.json({ error: "Email and password are required." }, { status: 400 });
         }
 
+        const [rows] = await query(
+          "SELECT id, email, password_hash, role FROM users WHERE LOWER(email) = ? LIMIT 1",
+          [email],
+        );
+        const users = rows as Array<{
+          id: string;
+          email: string;
+          password_hash: string;
+          role: string;
+        }>;
+
         const user = users[0];
+        if (!user || !verifyPassword(password, user.password_hash)) {
+          return Response.json({ error: "Invalid email or password" }, { status: 401 });
+        }
+
+        const [profileRows] = await query(
+          "SELECT org_id, full_name FROM profiles WHERE id = ? LIMIT 1",
+          [user.id],
+        );
+        const profile = (profileRows as Array<{ org_id: string | null; full_name: string | null }>)[0];
+
         const token = await createSession({
           id: user.id,
           email: user.email,
           role: user.role,
+          org_id: profile?.org_id ?? null,
+          full_name: profile?.full_name ?? null,
         });
 
         return new Response(
-          JSON.stringify({ user: { id: user.id, email: user.email, role: user.role } }),
+          JSON.stringify({
+            user: {
+              id: user.id,
+              email: user.email,
+              role: user.role,
+              org_id: profile?.org_id ?? null,
+              full_name: profile?.full_name ?? null,
+            },
+          }),
           {
             status: 200,
             headers: {
               "Content-Type": "application/json",
-              "Set-Cookie": `kelvonix_session=${token}; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax`,
+              "Set-Cookie": buildSessionCookieHeader(token, request),
             },
           },
         );

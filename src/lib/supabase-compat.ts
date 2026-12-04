@@ -1,115 +1,99 @@
-// MySQL-backed Supabase compatibility layer for cPanel VPS deployment.
-// Provides a supabase-like API backed by src/lib/db.ts (mysql2 pool).
-// Replaces imports from "@/integrations/supabase/client" and
-// "@/integrations/supabase/client.server".
+// Browser-safe compatibility layer backed by /api/db, /api/auth/*, and /api/storage/*.
+// Contains ZERO Node.js / MySQL imports so Vite client bundles remain clean.
 
-import { getPool } from "@/lib/db";
-import { verifySession, createSession } from "@/lib/auth";
-import { cookies } from "next/headers";
+import type {
+  FilterOperator,
+  QueryAction,
+  QueryDescriptor,
+  QueryFilter,
+  QueryOrder,
+  QueryResult,
+} from "@/lib/query-types";
+import type { Database } from "@/lib/supabase-types";
 
-// ---------------------------------------------------------------------------
-// Internal helpers
-// ---------------------------------------------------------------------------
+type TableName = keyof Database["public"]["Tables"];
+type TableRow<T extends string> = T extends TableName
+  ? Database["public"]["Tables"][T]["Row"]
+  : any;
 
-function buildWhereClause(filters: { column: string; operator: string; value: any }[]): {
-  sql: string;
-  params: any[];
-} {
-  if (filters.length === 0) return { sql: "", params: [] };
-  const parts: string[] = [];
-  const params: any[] = [];
-  for (const f of filters) {
-    let opSql = "=";
-    if (f.operator === "ilike" || f.operator === "like") opSql = "LIKE";
-    else if (f.operator === "neq") opSql = "!=";
-    else if (f.operator === "in") opSql = "IN";
-    else if (f.operator === "is") opSql = f.value === null ? "IS NULL" : "=";
-    else if (f.operator === "gte") opSql = ">=";
-    else if (f.operator === "lte") opSql = "<=";
-    else if (f.operator === "gt") opSql = ">";
-    else if (f.operator === "lt") opSql = "<";
-    if (f.operator === "in") {
-      parts.push(`\`${f.column}\` IN (${f.value.map(() => "?").join(", ")})`);
-      params.push(...f.value);
-    } else if (f.operator === "is" && f.value === null) {
-      parts.push(`\`${f.column}\` IS NULL`);
-    } else {
-      parts.push(`\`${f.column}\` ${opSql} ?`);
-      params.push(f.value);
-    }
+function resolveApiUrl(path: string): string {
+  if (typeof window !== "undefined") {
+    return path;
   }
-  return { sql: " WHERE " + parts.join(" AND "), params };
+  const base =
+    (typeof process !== "undefined" && process.env["APP_BASE_URL"]) || "http://localhost:3000";
+  return `${base.replace(/\/$/, "")}${path}`;
 }
 
-// ---------------------------------------------------------------------------
-// Query builder (mimics supabase postgrest API)
-// ---------------------------------------------------------------------------
-
-class SupabaseQueryBuilder {
-  private table: string;
-  private selectCols: string | "*" = "*";
-  private filters: { column: string; operator: string; value: any }[] = [];
-  private orderBy: { column: string; ascending: boolean } | null = null;
+class ClientQueryBuilder<Row extends Record<string, any> = Record<string, any>, Result = Row[]>
+  implements PromiseLike<QueryResult<Result>>
+{
+  private action: QueryAction = "select";
+  private selectCols = "*";
+  private returnSelect: string | null = null;
+  private filters: QueryFilter[] = [];
+  private orderBy: QueryOrder | null = null;
   private limitVal: number | null = null;
   private offsetVal: number | null = null;
   private isCount = false;
   private isHead = false;
   private isSingle = false;
   private isMaybeSingle = false;
-  private insertData: any | any[] | null = null;
-  private updateData: Record<string, any> | null = null;
-  private upsertData: any | any[] | null = null;
-  private _isDelete = false;
+  private payload: unknown = null;
 
-  constructor(private table: string) {}
+  constructor(private readonly table: string) {}
 
-  select(columns = "*", opts?: { count?: "exact"; head?: boolean }): this {
-    this.selectCols = columns;
+  select<NewResult = Row[]>(
+    columns = "*",
+    opts?: { count?: "exact"; head?: boolean },
+  ): ClientQueryBuilder<Row, NewResult> {
+    if (this.action === "insert" || this.action === "update" || this.action === "upsert") {
+      this.returnSelect = columns;
+    } else {
+      this.action = opts?.count === "exact" && opts?.head ? "count" : "select";
+      this.selectCols = columns;
+    }
     if (opts?.count === "exact") {
       this.isCount = true;
       this.isHead = opts.head ?? false;
     }
+    return this as unknown as ClientQueryBuilder<Row, NewResult>;
+  }
+
+  private addFilter(column: string, operator: FilterOperator, value: unknown): this {
+    this.filters.push({ column, operator, value });
     return this;
   }
 
-  eq(column: string, value: any): this {
-    this.filters.push({ column, operator: "=", value });
-    return this;
+  eq(column: string, value: unknown): this {
+    return this.addFilter(column, "eq", value);
   }
-
-  neq(column: string, value: any): this {
-    this.filters.push({ column, operator: "!=", value });
-    return this;
+  neq(column: string, value: unknown): this {
+    return this.addFilter(column, "neq", value);
   }
-
-  ilike(column: string, value: any): this {
-    this.filters.push({ column, operator: "LIKE", value });
-    return this;
+  ilike(column: string, value: unknown): this {
+    return this.addFilter(column, "ilike", value);
   }
-
-  like(column: string, value: any): this {
-    this.filters.push({ column, operator: "LIKE", value });
-    return this;
+  like(column: string, value: unknown): this {
+    return this.addFilter(column, "like", value);
   }
-
-  in(column: string, values: any[]): this {
-    this.filters.push({ column, operator: "IN", value: values });
-    return this;
+  in(column: string, values: unknown[]): this {
+    return this.addFilter(column, "in", values);
   }
-
-  is(column: string, value: any): this {
-    this.filters.push({ column, operator: "=", value });
-    return this;
+  is(column: string, value: unknown): this {
+    return this.addFilter(column, "is", value);
   }
-
-  gte(column: string, value: any): this {
-    this.filters.push({ column, operator: ">=", value });
-    return this;
+  gte(column: string, value: unknown): this {
+    return this.addFilter(column, "gte", value);
   }
-
-  lte(column: string, value: any): this {
-    this.filters.push({ column, operator: "<=", value });
-    return this;
+  lte(column: string, value: unknown): this {
+    return this.addFilter(column, "lte", value);
+  }
+  gt(column: string, value: unknown): this {
+    return this.addFilter(column, "gt", value);
+  }
+  lt(column: string, value: unknown): this {
+    return this.addFilter(column, "lt", value);
   }
 
   order(column: string, opts?: { ascending?: boolean }): this {
@@ -122,436 +106,271 @@ class SupabaseQueryBuilder {
     return this;
   }
 
-  maybeSingle(): this {
-    this.isMaybeSingle = true;
-    this.limitVal = 1;
+  range(from: number, to: number): this {
+    this.offsetVal = from;
+    this.limitVal = Math.max(0, to - from + 1);
     return this;
   }
 
-  single(): this {
+  single(): ClientQueryBuilder<Row, Row> {
     this.isSingle = true;
     this.limitVal = 1;
-    return this;
+    return this as unknown as ClientQueryBuilder<Row, Row>;
   }
 
-  insert(data: any): this {
-    this.insertData = data;
-    return this;
+  maybeSingle(): ClientQueryBuilder<Row, Row | null> {
+    this.isMaybeSingle = true;
+    this.limitVal = 1;
+    return this as unknown as ClientQueryBuilder<Row, Row | null>;
   }
 
-  update(data: Record<string, any>): this {
-    this.updateData = data;
-    return this;
+  insert(data: Record<string, any> | Record<string, any>[]): ClientQueryBuilder<Row, null> {
+    this.action = "insert";
+    this.payload = data;
+    return this as unknown as ClientQueryBuilder<Row, null>;
   }
 
-  upsert(data: any): this {
-    this.upsertData = data;
-    return this;
+  update(data: Record<string, any>): ClientQueryBuilder<Row, null> {
+    this.action = "update";
+    this.payload = data;
+    return this as unknown as ClientQueryBuilder<Row, null>;
   }
 
-  delete(): this {
-    this._isDelete = true;
-    return this;
+  upsert(data: Record<string, any> | Record<string, any>[]): ClientQueryBuilder<Row, null> {
+    this.action = "upsert";
+    this.payload = data;
+    return this as unknown as ClientQueryBuilder<Row, null>;
   }
 
-  private async execSelect(): Promise<{ data: any[] | null; error: Error | null; count: number | null }> {
-    const pool = getPool();
-    const { sql: whereSql, params: whereParams } = buildWhereClause(this.filters);
-    let sqlStr = `SELECT ${this.selectCols} FROM \`${this.table}\`${whereSql}`;
-    if (this.orderBy) {
-      const dir = this.orderBy.ascending ? "ASC" : "DESC";
-      sqlStr += ` ORDER BY \`${this.orderBy.column}\` ${dir}`;
-    }
-    if (this.limitVal) {
-      sqlStr += ` LIMIT ${this.limitVal}`;
-    }
-    if (this.offsetVal) {
-      sqlStr += ` OFFSET ${this.offsetVal}`;
-    }
-
-    const [rows] = await pool.query(sqlStr, whereParams);
-    const data = rows as any[];
-
-    if (this.isSingle || this.isMaybeSingle) {
-      return { data: data.length ? data[0] : null, error: null, count: null };
-    }
-
-    return { data, error: null, count: null };
+  delete(): ClientQueryBuilder<Row, null> {
+    this.action = "delete";
+    return this as unknown as ClientQueryBuilder<Row, null>;
   }
 
-  private async execCount(): Promise<{ count: number }> {
-    const pool = getPool();
-    const { sql: whereSql, params: whereParams } = buildWhereClause(this.filters);
-    const sqlStr = `SELECT COUNT(*) as count FROM \`${this.table}\`${whereSql}`;
-    const [rows] = await pool.query(sqlStr, whereParams);
-    return { count: (rows as any[])[0]?.count ?? 0 };
-  }
+  private async execute(): Promise<QueryResult<Result>> {
+    const desc: QueryDescriptor = {
+      table: this.table,
+      action: this.action,
+      selectCols: this.selectCols,
+      returnSelect: this.returnSelect,
+      filters: this.filters,
+      orderBy: this.orderBy,
+      limitVal: this.limitVal,
+      offsetVal: this.offsetVal,
+      isCount: this.isCount,
+      isHead: this.isHead,
+      isSingle: this.isSingle,
+      isMaybeSingle: this.isMaybeSingle,
+      payload: this.payload,
+    };
 
-  private async execInsert(): Promise<{ data: any[]; error: Error | null }> {
-    const pool = getPool();
-    const data = Array.isArray(this.insertData) ? this.insertData : [this.insertData];
-    const results: any[] = [];
-    for (const row of data) {
-      const keys = Object.keys(row);
-      const cols = keys.map((k) => `\`${k}\``).join(", ");
-      const vals = keys.map(() => "?").join(", ");
-      const params = keys.map((k) => row[k]);
-      const sqlStr = `INSERT INTO \`${this.table}\` (${cols}) VALUES (${vals})`;
-      const [res] = await pool.query(sqlStr, params);
-      results.push({ ...row, id: (res as any).insertId ?? row.id });
-    }
-    return { data: results, error: null };
-  }
-
-  private async execUpsert(): Promise<{ data: any[]; error: Error | null }> {
-    const pool = getPool();
-    const data = Array.isArray(this.upsertData) ? this.upsertData : [this.upsertData];
-    const results: any[] = [];
-    for (const row of data) {
-      const keys = Object.keys(row);
-      const cols = keys.map((k) => `\`${k}\``).join(", ");
-      const vals = keys.map(() => "?").join(", ");
-      const update = keys
-        .filter((k) => k !== "id")
-        .map((k) => `\`${k}\` = VALUES(\`${k}\`)`)
-        .join(", ");
-      const params = keys.map((k) => row[k]);
-      const sqlStr = `INSERT INTO \`${this.table}\` (${cols}) VALUES (${vals}) ON DUPLICATE KEY UPDATE ${update}`;
-      await pool.query(sqlStr, params);
-      results.push(row);
-    }
-    return { data: results, error: null };
-  }
-
-  private async execUpdate(): Promise<{ error: Error | null }> {
-    const pool = getPool();
-    if (this.filters.length === 0) {
-      return { error: new Error("UPDATE requires a filter") };
-    }
-    const { sql: whereSql, params: whereParams } = buildWhereClause(this.filters);
-    const setParts = Object.keys(this.updateData!).map((k) => `\`${k}\` = ?`);
-    const setParams = Object.values(this.updateData!);
-    const sqlStr = `UPDATE \`${this.table}\` SET ${setParts.join(", ")}${whereSql}`;
-    await pool.query(sqlStr, [...setParams, ...whereParams]);
-    return { error: null };
-  }
-
-  private async execDelete(): Promise<{ count: number }> {
-    const pool = getPool();
-    const { sql: whereSql, params: whereParams } = buildWhereClause(this.filters);
-    const sqlStr = `DELETE FROM \`${this.table}\`${whereSql}`;
-    const [res] = await pool.query(sqlStr, whereParams);
-    return { count: (res as any).affectedRows ?? 0 };
-  }
-
-  async then<TResult1 = any, TResult2 = never>(
-    onfulfilled?: ((value: any) => TResult1 | PromiseLike<TResult1>) | undefined | null,
-    onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null,
-  ): Promise<TResult1 | TResult2> {
-    let result: any;
-    if (this._isDelete) {
-      result = await this.execDelete();
-    } else if (this.isCount && this.isHead) {
-      result = await this.execCount();
-    } else if (this.insertData !== null) {
-      result = await this.execInsert();
-    } else if (this.upsertData !== null) {
-      result = await this.execUpsert();
-    } else if (this.updateData !== null) {
-      result = await this.execUpdate();
-    } else {
-      result = await this.execSelect();
-    }
-    const val = onfulfilled ? onfulfilled(result) : result;
-    return Promise.resolve(val);
-  }
-
-  async catch<TResult = never>(
-    onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null,
-  ): Promise<any> {
     try {
-      return await this.then();
-    } catch (e) {
-      if (onrejected) return Promise.resolve(onrejected(e));
-      throw e;
+      const res = await fetch(resolveApiUrl("/api/db"), {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(desc),
+      });
+      const json = (await res.json().catch(() => null)) as QueryResult<Result> | null;
+      if (!res.ok || !json) {
+        return {
+          data: null as Result,
+          error: { message: json?.error?.message || `Database request failed (${res.status})` },
+          count: null,
+        };
+      }
+      return json;
+    } catch (err) {
+      return {
+        data: null as Result,
+        error: { message: err instanceof Error ? err.message : "Database request failed" },
+        count: null,
+      };
     }
   }
-}
 
-// ---------------------------------------------------------------------------
-// Auth helpers (session-based JWT, replaces Supabase Auth)
-// ---------------------------------------------------------------------------
-
-const SESSION_COOKIE = "kelvonix_session";
-
-function getRequestCookie(name: string): string | undefined {
-  // Try Next.js cookies() first (server components), fall back to manual
-  try {
-    const cookieStore = cookies();
-    const c = cookieStore.get(name);
-    if (c) return c.value;
-  } catch {
-    // cookies() not available (e.g. in route handlers), try manual parse
-  }
-  return undefined;
-}
-
-async function verifySessionToken(token: string): Promise<{ id: string; email: string; org_id?: string; role?: string } | null> {
-  try {
-    const { default: verifyJWT } = await import("jose");
-    const SECRET = new TextEncoder().encode(process.env["SESSION_SECRET"] || "kelvonix-change-me-in-production");
-    const { payload } = await verifyJWT(token, SECRET);
-    return payload as any;
-  } catch {
-    return null;
+  then<TResult1 = QueryResult<Result>, TResult2 = never>(
+    onfulfilled?: ((value: QueryResult<Result>) => TResult1 | PromiseLike<TResult1>) | null,
+    onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null,
+  ): Promise<TResult1 | TResult2> {
+    return this.execute().then(onfulfilled, onrejected);
   }
 }
 
-// ---------------------------------------------------------------------------
-// Supabase client (client-side compatible API)
-// ---------------------------------------------------------------------------
-
-interface SupabaseAuth {
-  getUser: () => Promise<{ data: { user: any } | null; error: Error | null }>;
-  signInWithPassword: (credentials: { email: string; password: string }) => Promise<{ data: any; error: Error | null }>;
-  signInWithOAuth: (options: any) => Promise<{ data: any; error: Error | null }>;
-  signOut: (opts?: any) => Promise<{ error: Error | null }>;
-  onAuthStateChange: (callback: (event: string, session: any) => void) => { data: { subscription: { unsubscribe: () => void } } };
-  exchangeCodeForSession: (code: string) => Promise<{ data: any; error: Error | null }>;
-  updateUser: (attrs: { password?: string }) => Promise<{ error: Error | null }>;
+export interface AuthUser {
+  id: string;
+  email: string;
+  role?: string;
+  org_id?: string | null;
+  full_name?: string | null;
+  user_metadata?: Record<string, any>;
 }
 
-interface SupabaseStorage {
-  from: (bucket: string) => {
-    createSignedUrl: (path: string, expires: number) => Promise<{ data: { signedUrl: string } | null; error: Error | null }>;
-    getPublicUrl: (path: string) => { data: { publicUrl: string } };
-    upload: (path: string, file: any, opts?: any) => Promise<{ data: any; error: Error | null }>;
-    remove: (paths: string[]) => Promise<{ error: Error | null }>;
-  };
-}
-
-interface SupabaseRealtime {
-  channel: (name: string) => {
-    on: (event: string, filter: any, callback: any) => { subscribe: (callback: (status: string) => void) => void };
-    subscribe: (callback: (status: string) => void) => void;
-  };
-  removeChannel: (channel: any) => void;
-}
-
-class SupabaseClient {
-  from = (table: string) => new SupabaseQueryBuilder(table);
-  auth: SupabaseAuth;
-  storage: SupabaseStorage;
-  realtime: SupabaseRealtime;
-  channel: (name: string) => { on: (event: string, filter: any, callback: any) => { subscribe: () => any }; subscribe: () => any };
-  removeChannel: (channel: any) => void;
-
-  constructor() {
-    const baseUrl = process.env["APP_BASE_URL"] || "https://kelvonix.com";
-
-    this.auth = {
-      getUser: async () => {
-        // Client-side: attempt to read session via API
-        try {
-          const res = await fetch(`${baseUrl}/api/auth/me`, {
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-          });
-          if (res.ok) {
-            const data = await res.json();
-            return { data: { user: data.user || null }, error: null };
-          }
-          return { data: { user: null }, error: null };
-        } catch {
-          return { data: { user: null }, error: null };
-        }
-      },
-      signInWithPassword: async (credentials) => {
-        try {
-          const res = await fetch(`${baseUrl}/api/auth/login`, {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: credentials.email, password: credentials.password }),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok) return { data, error: null };
-          return { data: null, error: new Error(data.error || "Login failed") };
-        } catch (e) {
-          return { data: null, error: e instanceof Error ? e : new Error("Login failed") };
-        }
-      },
-      signInWithOAuth: async () => {
-        return { data: null, error: new Error("OAuth not configured for cPanel") };
-      },
-      signOut: async () => {
-        try {
-          await fetch(`${baseUrl}/api/auth/logout`, {
-            method: "POST",
-            credentials: "include",
-          });
-        } catch {}
-        return { error: null };
-      },
-      onAuthStateChange: () => ({
-        data: { subscription: { unsubscribe: () => {} } },
-      }),
-      exchangeCodeForSession: async (code) => {
-        try {
-          const res = await fetch(`${baseUrl}/api/auth/callback`, {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ code }),
-          });
-          if (res.ok) return { data: { user: null }, error: null };
-          return { data: null, error: new Error("Callback failed") };
-        } catch (e) {
-          return { data: null, error: e instanceof Error ? e : new Error("Callback failed") };
-        }
-      },
-      updateUser: async () => {
-        return { error: null };
-      },
-    };
-
-    this.storage = {
-      from: () => ({
-        createSignedUrl: async (path) => {
-          return { data: { signedUrl: `${baseUrl}/uploads/${path}` }, error: null };
-        },
-        getPublicUrl: (path) => {
-          return { data: { publicUrl: `${baseUrl}/uploads/${path}` } };
-        },
-        upload: async () => {
-          return { data: { path: "" }, error: null };
-        },
-        remove: async () => {
-          return { error: null };
-        },
-      }),
-    };
-
-    this.realtime = {
-      channel: () => ({
-        on: () => ({ subscribe: (cb: (status: string) => void) => {} }),
-        subscribe: (cb: (status: string) => void) => {},
-      }),
-      removeChannel: () => {},
-    };
-
-    // Realtime channel methods (called directly on supabase, not supabase.realtime)
-    this.channel = (name: string) => ({
-      on: () => ({ subscribe: (cb: (status: string) => void) => {} }),
-      subscribe: (cb: (status: string) => void) => {},
-    });
-    this.removeChannel = (channel: any) => {};
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Supabase admin client (server-side, bypasses RLS)
-// ---------------------------------------------------------------------------
-
-interface AdminAuth {
-  admin: {
-    createUser: (attrs: { email: string; password: string; email_confirm?: boolean; user_metadata?: Record<string, any> }) => Promise<{ data: { user: { id: string } | null }; error: Error | null }>;
-    updateUserById: (uid: string, attrs: { email?: string; password?: string; email_confirm?: boolean; user_metadata?: Record<string, any> }) => Promise<{ error: Error | null }>;
-    listUsers: (opts?: { page?: number; perPage?: number }) => Promise<{ data: { users: any[] }; error: Error | null }>;
-    generateLink: (opts: any) => Promise<{ data: any; error: Error | null }>;
-  };
-}
-
-class SupabaseAdminClient {
-  from = (table: string) => new SupabaseQueryBuilder(table);
-  auth: AdminAuth;
-  rpc = (fnName: string, args?: any) => {
-    // Known RPC no-ops for cPanel MySQL
-    let result: any = null;
-    if (fnName === "sweep_overdue_billing") result = null;
-    else if (fnName === "org_users_with_roles") result = [];
-    else if (fnName === "project_budget_status") result = [{ budget_amount: 0, committed: 0, issued: 0 }];
-
-    return {
-      data: result,
-      error: null,
-      maybeSingle: async () => ({ data: Array.isArray(result) ? (result[0] ?? null) : result, error: null }),
-      single: async () => ({ data: Array.isArray(result) ? (result[0] ?? null) : result, error: null }),
-    };
-  };
-  storage = {
-    from: () => ({
-      createSignedUrl: async (path: string) => {
-        return { data: { signedUrl: `${process.env["APP_BASE_URL"] || "https://kelvonix.com"}/uploads/${path}` }, error: null };
-      },
-      getPublicUrl: (path: string) => {
-        return { data: { publicUrl: `${process.env["APP_BASE_URL"] || "https://kelvonix.com"}/uploads/${path}` } };
-      },
-      upload: async () => {
-        return { data: { path: "" }, error: null };
-      },
-      remove: async () => {
-        return { error: null };
-      },
-    }),
-  };
-
-  channel = (name: string) => ({
-    on: () => ({ subscribe: (cb: (status: string) => void) => {} }),
-    subscribe: (cb: (status: string) => void) => {},
-  });
-  removeChannel = (channel: any) => {};
-
-  constructor() {
-    this.auth = {
-      admin: {
-        createUser: async (attrs) => {
-          const pool = getPool();
-          const [existing] = await pool.query("SELECT id FROM users WHERE email = ?", [attrs.email]);
-          if ((existing as any[]).length > 0) {
-            return { data: { user: { id: String((existing as any[])[0].id) } }, error: null };
-          }
-          const [res] = await pool.query(
-            "INSERT INTO users (email, password_hash, role, created_at) VALUES (?, ?, 'admin', NOW())",
-            [attrs.email, attrs.password],
-          );
-          return { data: { user: { id: String((res as any).insertId) } }, error: null };
-        },
-        updateUserById: async () => {
-          return { error: null };
-        },
-        listUsers: async () => {
-          const pool = getPool();
-          const [rows] = await pool.query("SELECT id, email, role, created_at FROM users");
-          return { data: { users: rows as any[] }, error: null };
-        },
-        generateLink: async () => {
-          return { data: null, error: null };
-        },
-      },
-    };
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Singletons
-// ---------------------------------------------------------------------------
-
-let _supabase: SupabaseClient | null = null;
-let _supabaseAdmin: SupabaseAdminClient | null = null;
-
-export const supabase = new Proxy({} as SupabaseClient, {
-  get(_, prop) {
-    if (!_supabase) _supabase = new SupabaseClient();
-    return Reflect.get(_supabase, prop);
+export const supabase = {
+  from<T extends TableName | (string & {})>(table: T) {
+    return new ClientQueryBuilder<TableRow<T>>(table);
   },
-});
 
-export const supabaseAdmin = new Proxy({} as SupabaseAdminClient, {
-  get(_, prop) {
-    if (!_supabaseAdmin) _supabaseAdmin = new SupabaseAdminClient();
-    return Reflect.get(_supabaseAdmin, prop);
+  auth: {
+    async getUser(): Promise<{ data: { user: AuthUser | null }; error: Error | null }> {
+      try {
+        const res = await fetch(resolveApiUrl("/api/auth/me"), {
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { user?: AuthUser | null };
+          return { data: { user: data.user ?? null }, error: null };
+        }
+        return { data: { user: null }, error: null };
+      } catch {
+        return { data: { user: null }, error: null };
+      }
+    },
+
+    async signInWithPassword(credentials: { email: string; password: string }) {
+      try {
+        const res = await fetch(resolveApiUrl("/api/auth/login"), {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: credentials.email, password: credentials.password }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { user?: AuthUser; error?: string };
+        if (res.ok) return { data, error: null };
+        return { data: null, error: new Error(data.error || "Login failed") };
+      } catch (e) {
+        return { data: null, error: e instanceof Error ? e : new Error("Login failed") };
+      }
+    },
+
+    async signInWithOAuth(_options: unknown) {
+      return {
+        data: null as { url?: string } | null,
+        error: new Error("Google OAuth is not enabled on self-hosted VPS; use email & password."),
+      };
+    },
+
+    async signOut(_opts?: unknown) {
+      try {
+        await fetch(resolveApiUrl("/api/auth/logout"), {
+          method: "POST",
+          credentials: "include",
+        });
+      } catch {
+        // Ignore network errors during signout
+      }
+      return { error: null as Error | null };
+    },
+
+    onAuthStateChange(
+      _callback: (event: string, session: { user?: AuthUser | null } | null) => void,
+    ) {
+      return { data: { subscription: { unsubscribe: () => {} } } };
+    },
+
+    async exchangeCodeForSession(code: string) {
+      try {
+        const res = await fetch(resolveApiUrl("/api/auth/callback"), {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code }),
+        });
+        if (res.ok) {
+          const data = (await res.json().catch(() => ({}))) as { user?: AuthUser | null };
+          return { data: { user: data.user ?? null }, error: null };
+        }
+        return { data: { user: null as AuthUser | null }, error: new Error("Recovery link is invalid or has expired.") };
+      } catch (e) {
+        return { data: { user: null as AuthUser | null }, error: e instanceof Error ? e : new Error("Callback failed") };
+      }
+    },
+
+    async updateUser(attrs: { password?: string }) {
+      if (!attrs.password) return { error: null as Error | null };
+      try {
+        const res = await fetch(resolveApiUrl("/api/auth/update-password"), {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: attrs.password }),
+        });
+        if (res.ok) return { error: null };
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        return { error: new Error(data.error || "Failed updating password.") };
+      } catch (e) {
+        return { error: e instanceof Error ? e : new Error("Failed updating password.") };
+      }
+    },
   },
-});
+
+  storage: {
+    from(bucket: string) {
+      return {
+        async createSignedUrl(filePath: string, _expiresIn?: number) {
+          const clean = filePath.replace(/^\/+/, "");
+          return {
+            data: {
+              signedUrl: resolveApiUrl(
+                `/api/storage/file?bucket=${encodeURIComponent(bucket)}&path=${encodeURIComponent(clean)}`,
+              ),
+            },
+            error: null as Error | null,
+          };
+        },
+        getPublicUrl(filePath: string) {
+          const clean = filePath.replace(/^\/+/, "");
+          return {
+            data: {
+              publicUrl: resolveApiUrl(
+                `/api/storage/file?bucket=${encodeURIComponent(bucket)}&path=${encodeURIComponent(clean)}`,
+              ),
+            },
+          };
+        },
+        async upload(filePath: string, file: Blob | File, _opts?: unknown) {
+          try {
+            const form = new FormData();
+            form.append("bucket", bucket);
+            form.append("path", filePath.replace(/^\/+/, ""));
+            form.append("file", file);
+            const res = await fetch(resolveApiUrl("/api/storage/upload"), {
+              method: "POST",
+              credentials: "include",
+              body: form,
+            });
+            const data = (await res.json().catch(() => ({}))) as { path?: string; error?: string };
+            if (!res.ok || !data.path) {
+              return { data: { path: "" }, error: new Error(data.error || "Upload failed") };
+            }
+            return { data: { path: data.path }, error: null };
+          } catch (e) {
+            return {
+              data: { path: "" },
+              error: e instanceof Error ? e : new Error("Upload failed"),
+            };
+          }
+        },
+        async remove(_paths: string[]) {
+          return { error: null as Error | null };
+        },
+      };
+    },
+  },
+
+  channel(_name: string) {
+    const ch = {
+      on: (_event: string, _filter: unknown, _callback: unknown) => ch,
+      subscribe: (callback?: (status: string) => void) => {
+        callback?.("SUBSCRIBED");
+        return ch;
+      },
+    };
+    return ch;
+  },
+
+  removeChannel(_channel: unknown) {},
+};
 
 export { supabase as default };

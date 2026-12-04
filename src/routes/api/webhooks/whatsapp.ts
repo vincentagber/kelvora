@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { whatsappApprovalWebhook } from "@/lib/procurement.server";
-import { supabaseAdmin } from "@/lib/supabase-compat";
+import { supabaseAdmin } from "@/lib/supabase-admin.server";
 
 /**
  * Inbound WhatsApp Business API Webhook Handler (§FR-2.4)

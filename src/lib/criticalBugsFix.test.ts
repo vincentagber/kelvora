@@ -269,7 +269,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
         totalAmountNgn: 45000000,
         requesterName: "Engr. Ade",
         actionToken: "abc123token456",
-        baseUrl: "https://kelvonix.onrender.com",
+        baseUrl: "https://kelvonix.com",
       });
 
       assert.equal(res.success, true);
@@ -284,7 +284,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
         orgName: "Dangote Energy Division",
         inviterName: "Admin Tunde",
         roles: ["requester", "approver"],
-        inviteUrl: "https://kelvonix.onrender.com/auth",
+        inviteUrl: "https://kelvonix.com/auth",
         temporaryPassword: "TempPassword123!",
       });
 
@@ -301,7 +301,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
         totalAmount: 18500000,
         currency: "NGN",
         actionToken: "po_award_token_789",
-        baseUrl: "https://kelvonix.onrender.com",
+        baseUrl: "https://kelvonix.com",
       });
 
       assert.equal(res.success, true);
@@ -314,7 +314,7 @@ describe("Critical Bugs Resolution: Core Domain & System Tests", () => {
         recipientEmail: "owner@lagosenergy.com",
         recipientName: "Babatunde Adeleke",
         orgName: "Lagos Energy Infrastructure Ltd",
-        baseUrl: "https://kelvonix.onrender.com",
+        baseUrl: "https://kelvonix.com",
       });
 
       assert.equal(res.success, true);

@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/lib/supabase-compat";
+import { supabaseAdmin } from "@/lib/supabase-admin.server";
 import type { Database } from "@/lib/supabase-types";
 
 export type SubscriptionPlan = Database["public"]["Enums"]["subscription_plan"];

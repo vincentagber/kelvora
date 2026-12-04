@@ -22,6 +22,7 @@ import { Route as AuthenticatedInvoicesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSuppliersRouteImport } from './routes/_authenticated/suppliers'
+import { Route as ApiDbRouteImport } from './routes/api/db'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApproveTokenRouteImport } from './routes/approve.$token'
 import { Route as OrdersAcknowledgeRouteImport } from './routes/orders.acknowledge'
@@ -35,6 +36,13 @@ import { Route as AuthenticatedRequisitionsIdRouteImport } from './routes/_authe
 import { Route as AuthenticatedRequisitionsNewRouteImport } from './routes/_authenticated/requisitions/new'
 import { Route as AuthenticatedRfqsIndexRouteImport } from './routes/_authenticated/rfqs/index'
 import { Route as AuthenticatedRfqsIdRouteImport } from './routes/_authenticated/rfqs/$id'
+import { Route as ApiAuthCallbackRouteImport } from './routes/api/auth/callback'
+import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
+import { Route as ApiAuthMeRouteImport } from './routes/api/auth/me'
+import { Route as ApiAuthUpdatePasswordRouteImport } from './routes/api/auth/update-password'
+import { Route as ApiStorageFileRouteImport } from './routes/api/storage/file'
+import { Route as ApiStorageUploadRouteImport } from './routes/api/storage/upload'
 import { Route as ApiWebhooksPaymentRouteImport } from './routes/api/webhooks/payment'
 import { Route as ApiWebhooksWhatsappRouteImport } from './routes/api/webhooks/whatsapp'
 
@@ -101,6 +109,11 @@ const AuthenticatedSuppliersRoute = AuthenticatedSuppliersRouteImport.update({
   id: '/suppliers',
   path: '/suppliers',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiDbRoute = ApiDbRouteImport.update({
+  id: '/api/db',
+  path: '/api/db',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
@@ -172,6 +185,41 @@ const AuthenticatedRfqsIdRoute = AuthenticatedRfqsIdRouteImport.update({
   path: '/rfqs/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiAuthCallbackRoute = ApiAuthCallbackRouteImport.update({
+  id: '/api/auth/callback',
+  path: '/api/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthMeRoute = ApiAuthMeRouteImport.update({
+  id: '/api/auth/me',
+  path: '/api/auth/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthUpdatePasswordRoute = ApiAuthUpdatePasswordRouteImport.update({
+  id: '/api/auth/update-password',
+  path: '/api/auth/update-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStorageFileRoute = ApiStorageFileRouteImport.update({
+  id: '/api/storage/file',
+  path: '/api/storage/file',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStorageUploadRoute = ApiStorageUploadRouteImport.update({
+  id: '/api/storage/upload',
+  path: '/api/storage/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksPaymentRoute = ApiWebhooksPaymentRouteImport.update({
   id: '/api/webhooks/payment',
   path: '/api/webhooks/payment',
@@ -196,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof AuthenticatedProjectsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/suppliers': typeof AuthenticatedSuppliersRoute
+  '/api/db': typeof ApiDbRoute
   '/api/health': typeof ApiHealthRoute
   '/approve/$token': typeof ApproveTokenRoute
   '/orders/acknowledge': typeof OrdersAcknowledgeRoute
@@ -206,6 +255,13 @@ export interface FileRoutesByFullPath {
   '/requisitions/$id': typeof AuthenticatedRequisitionsIdRoute
   '/requisitions/new': typeof AuthenticatedRequisitionsNewRoute
   '/rfqs/$id': typeof AuthenticatedRfqsIdRoute
+  '/api/auth/callback': typeof ApiAuthCallbackRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/update-password': typeof ApiAuthUpdatePasswordRoute
+  '/api/storage/file': typeof ApiStorageFileRoute
+  '/api/storage/upload': typeof ApiStorageUploadRoute
   '/api/webhooks/payment': typeof ApiWebhooksPaymentRoute
   '/api/webhooks/whatsapp': typeof ApiWebhooksWhatsappRoute
   '/purchase-orders/': typeof AuthenticatedPurchaseOrdersIndexRoute
@@ -224,6 +280,7 @@ export interface FileRoutesByTo {
   '/projects': typeof AuthenticatedProjectsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/suppliers': typeof AuthenticatedSuppliersRoute
+  '/api/db': typeof ApiDbRoute
   '/api/health': typeof ApiHealthRoute
   '/approve/$token': typeof ApproveTokenRoute
   '/orders/acknowledge': typeof OrdersAcknowledgeRoute
@@ -234,6 +291,13 @@ export interface FileRoutesByTo {
   '/requisitions/$id': typeof AuthenticatedRequisitionsIdRoute
   '/requisitions/new': typeof AuthenticatedRequisitionsNewRoute
   '/rfqs/$id': typeof AuthenticatedRfqsIdRoute
+  '/api/auth/callback': typeof ApiAuthCallbackRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/update-password': typeof ApiAuthUpdatePasswordRoute
+  '/api/storage/file': typeof ApiStorageFileRoute
+  '/api/storage/upload': typeof ApiStorageUploadRoute
   '/api/webhooks/payment': typeof ApiWebhooksPaymentRoute
   '/api/webhooks/whatsapp': typeof ApiWebhooksWhatsappRoute
   '/purchase-orders': typeof AuthenticatedPurchaseOrdersIndexRoute
@@ -255,6 +319,7 @@ export interface FileRoutesById {
   '/_authenticated/projects': typeof AuthenticatedProjectsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/suppliers': typeof AuthenticatedSuppliersRoute
+  '/api/db': typeof ApiDbRoute
   '/api/health': typeof ApiHealthRoute
   '/approve/$token': typeof ApproveTokenRoute
   '/orders/acknowledge': typeof OrdersAcknowledgeRoute
@@ -265,6 +330,13 @@ export interface FileRoutesById {
   '/_authenticated/requisitions/$id': typeof AuthenticatedRequisitionsIdRoute
   '/_authenticated/requisitions/new': typeof AuthenticatedRequisitionsNewRoute
   '/_authenticated/rfqs/$id': typeof AuthenticatedRfqsIdRoute
+  '/api/auth/callback': typeof ApiAuthCallbackRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/update-password': typeof ApiAuthUpdatePasswordRoute
+  '/api/storage/file': typeof ApiStorageFileRoute
+  '/api/storage/upload': typeof ApiStorageUploadRoute
   '/api/webhooks/payment': typeof ApiWebhooksPaymentRoute
   '/api/webhooks/whatsapp': typeof ApiWebhooksWhatsappRoute
   '/_authenticated/purchase-orders/': typeof AuthenticatedPurchaseOrdersIndexRoute
@@ -286,6 +358,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/settings'
     | '/suppliers'
+    | '/api/db'
     | '/api/health'
     | '/approve/$token'
     | '/orders/acknowledge'
@@ -296,6 +369,13 @@ export interface FileRouteTypes {
     | '/requisitions/$id'
     | '/requisitions/new'
     | '/rfqs/$id'
+    | '/api/auth/callback'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/update-password'
+    | '/api/storage/file'
+    | '/api/storage/upload'
     | '/api/webhooks/payment'
     | '/api/webhooks/whatsapp'
     | '/purchase-orders/'
@@ -314,6 +394,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/settings'
     | '/suppliers'
+    | '/api/db'
     | '/api/health'
     | '/approve/$token'
     | '/orders/acknowledge'
@@ -324,6 +405,13 @@ export interface FileRouteTypes {
     | '/requisitions/$id'
     | '/requisitions/new'
     | '/rfqs/$id'
+    | '/api/auth/callback'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/update-password'
+    | '/api/storage/file'
+    | '/api/storage/upload'
     | '/api/webhooks/payment'
     | '/api/webhooks/whatsapp'
     | '/purchase-orders'
@@ -344,6 +432,7 @@ export interface FileRouteTypes {
     | '/_authenticated/projects'
     | '/_authenticated/settings'
     | '/_authenticated/suppliers'
+    | '/api/db'
     | '/api/health'
     | '/approve/$token'
     | '/orders/acknowledge'
@@ -354,6 +443,13 @@ export interface FileRouteTypes {
     | '/_authenticated/requisitions/$id'
     | '/_authenticated/requisitions/new'
     | '/_authenticated/rfqs/$id'
+    | '/api/auth/callback'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/update-password'
+    | '/api/storage/file'
+    | '/api/storage/upload'
     | '/api/webhooks/payment'
     | '/api/webhooks/whatsapp'
     | '/_authenticated/purchase-orders/'
@@ -368,10 +464,18 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiDbRoute: typeof ApiDbRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApproveTokenRoute: typeof ApproveTokenRoute
   OrdersAcknowledgeRoute: typeof OrdersAcknowledgeRoute
   QuoteTokenRoute: typeof QuoteTokenRoute
+  ApiAuthCallbackRoute: typeof ApiAuthCallbackRoute
+  ApiAuthLoginRoute: typeof ApiAuthLoginRoute
+  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiAuthMeRoute: typeof ApiAuthMeRoute
+  ApiAuthUpdatePasswordRoute: typeof ApiAuthUpdatePasswordRoute
+  ApiStorageFileRoute: typeof ApiStorageFileRoute
+  ApiStorageUploadRoute: typeof ApiStorageUploadRoute
   ApiWebhooksPaymentRoute: typeof ApiWebhooksPaymentRoute
   ApiWebhooksWhatsappRoute: typeof ApiWebhooksWhatsappRoute
 }
@@ -469,6 +573,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSuppliersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/db': {
+      id: '/api/db'
+      path: '/api/db'
+      fullPath: '/api/db'
+      preLoaderRoute: typeof ApiDbRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
@@ -560,6 +671,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRfqsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/auth/callback': {
+      id: '/api/auth/callback'
+      path: '/api/auth/callback'
+      fullPath: '/api/auth/callback'
+      preLoaderRoute: typeof ApiAuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/me': {
+      id: '/api/auth/me'
+      path: '/api/auth/me'
+      fullPath: '/api/auth/me'
+      preLoaderRoute: typeof ApiAuthMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/update-password': {
+      id: '/api/auth/update-password'
+      path: '/api/auth/update-password'
+      fullPath: '/api/auth/update-password'
+      preLoaderRoute: typeof ApiAuthUpdatePasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/storage/file': {
+      id: '/api/storage/file'
+      path: '/api/storage/file'
+      fullPath: '/api/storage/file'
+      preLoaderRoute: typeof ApiStorageFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/storage/upload': {
+      id: '/api/storage/upload'
+      path: '/api/storage/upload'
+      fullPath: '/api/storage/upload'
+      preLoaderRoute: typeof ApiStorageUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/payment': {
       id: '/api/webhooks/payment'
       path: '/api/webhooks/payment'
@@ -634,10 +794,18 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiDbRoute: ApiDbRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApproveTokenRoute: ApproveTokenRoute,
   OrdersAcknowledgeRoute: OrdersAcknowledgeRoute,
   QuoteTokenRoute: QuoteTokenRoute,
+  ApiAuthCallbackRoute: ApiAuthCallbackRoute,
+  ApiAuthLoginRoute: ApiAuthLoginRoute,
+  ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiAuthMeRoute: ApiAuthMeRoute,
+  ApiAuthUpdatePasswordRoute: ApiAuthUpdatePasswordRoute,
+  ApiStorageFileRoute: ApiStorageFileRoute,
+  ApiStorageUploadRoute: ApiStorageUploadRoute,
   ApiWebhooksPaymentRoute: ApiWebhooksPaymentRoute,
   ApiWebhooksWhatsappRoute: ApiWebhooksWhatsappRoute,
 }

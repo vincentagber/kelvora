@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { supabaseAdmin } from "@/lib/supabase-compat";
+import { supabaseAdmin } from "@/lib/supabase-admin.server";
 import type { Database } from "@/lib/supabase-types";
 import {
   verifyPaymentGatewayWebhookSignature,

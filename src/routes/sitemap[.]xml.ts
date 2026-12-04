@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const BASE_URL = process.env["APP_BASE_URL"] || "https://kelvonix.onrender.com";
+const BASE_URL = process.env["APP_BASE_URL"] || "https://kelvonix.com";
 
 interface SitemapEntry {
   path: string;
